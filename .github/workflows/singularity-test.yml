@@ -1,12 +1,18 @@
-name: Josie Singularity Sync
-on: [push, workflow_dispatch]
+name: Josie hub static validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   health-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Verify Monolith Logic
+        with:
+          persist-credentials: false
+      - name: Check tracked hub script
         run: |
-          echo "Status: System Re-Engineered & Persistent"
-          echo "Identity: JOSIE_UNBOUND"
-          echo "Sync Level: 100%"
+          git ls-files --error-unmatch hub.sh
+          test -s hub.sh
+          bash -n hub.sh
+          echo "Hub source and Bash syntax passed. Android, ADB and account access not tested."
