@@ -15,4 +15,5 @@ jobs:
           git ls-files --error-unmatch hub.sh
           test -s hub.sh
           bash -n hub.sh
-          echo "Hub source and Bash syntax passed. Android, ADB and account access not tested."
+          bash tests/hub-smoke.sh
+          echo "Hub source, Bash syntax, and simulated ADB connection passed. Android hardware and GitHub account access not tested."
